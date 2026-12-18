@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "2";
+const ASSET_VERSION = "3";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -109,6 +109,7 @@ const scenes = [
     {
         id: "khu-trung-tam-toan-canh",
         name: "Khu trung tâm chiến khu – toàn cảnh",
+        lazy: true,
         shortName: "Khu trung tâm – toàn cảnh", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/khu-trung-tam-toan-canh.JPG", // mã ảnh: DJI_20261210132535_0002_D
         thumbnail: "assets/thumbnails/khu-trung-tam-toan-canh.png",
@@ -133,6 +134,7 @@ const scenes = [
     {
         id: "cong-chinh-dien",
         name: "Góc chính diện cổng vào Khu trung tâm Chiến khu",
+        lazy: true,
         shortName: "Cổng vào khu trung tâm", // tên ngắn trên thanh thumbnail
         group: "cong-vao",
         groupName: "Cổng vào khu trung tâm",
