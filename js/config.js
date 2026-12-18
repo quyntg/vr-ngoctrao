@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "1";
+const ASSET_VERSION = "2";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -228,6 +228,7 @@ const scenes = [
     {
         id: "quang-truong",
         name: "Quảng trường khu trung tâm chiến khu",
+        lazy: true,
         shortName: "Quảng trường", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/quang-truong.jpg", // mã ảnh: quang-truong
         thumbnail: "assets/thumbnails/quang-truong.png",
@@ -259,6 +260,7 @@ const scenes = [
     {
         id: "khu-vuc-wc",
         name: "Khu vực WC",
+        lazy: true,
         shortName: "Khu vực WC", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/khu-vuc-wc.jpg", // mã ảnh: IMG_20261210_110535_00_213
         thumbnail: "assets/thumbnails/khu-vuc-wc.png",
@@ -290,6 +292,7 @@ const scenes = [
     {
         id: "khu-mo-3-liet-si",
         name: "Khu mộ 3 liệt sĩ",
+        lazy: true,
         shortName: "Khu mộ 3 liệt sĩ", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/khu-mo-3-liet-si.jpg", // mã ảnh: IMG_20261210_101326_00_159
         thumbnail: "assets/thumbnails/khu-mo-3-liet-si.png",
@@ -309,6 +312,7 @@ const scenes = [
     {
         id: "bia-ghi-cong",
         name: "Bia ghi công",
+        lazy: true,
         shortName: "Bia ghi công", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/bia-ghi-cong.jpg", // mã ảnh: IMG_20261210_102111_00_166
         thumbnail: "assets/thumbnails/bia-ghi-cong.png",
@@ -328,6 +332,7 @@ const scenes = [
     {
         id: "den-tho-tong-duy-tan",
         name: "Đền thờ Tống Duy Tân",
+        lazy: true,
         shortName: "Đền thờ Tống Duy Tân", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/den-tho-tong-duy-tan.jpg", // mã ảnh: IMG_20261210_101529_00_129
         thumbnail: "assets/thumbnails/den-tho-tong-duy-tan.png",
@@ -347,6 +352,7 @@ const scenes = [
     {
         id: "tuong-dai",
         name: "Tượng đài các chiến sĩ du kích Ngọc Trạo",
+        lazy: true,
         shortName: "Tượng đài", // tên ngắn trên thanh thumbnail
         group: "tuong-dai",
         groupName: "Tượng đài",
@@ -448,6 +454,7 @@ const scenes = [
     {
         id: "nha-bao-tang",
         name: "Nhà Bảo tàng truyền thống Ngọc Trạo",
+        lazy: true,
         shortName: "Nhà Bảo tàng", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/nha-bao-tang.jpg", // mã ảnh: IMG_20261211_105519_00_256
         thumbnail: "assets/thumbnails/nha-bao-tang.png",
@@ -473,6 +480,7 @@ const scenes = [
     {
         id: "bt-trung-tam",
         name: "Không gian trung tâm - phòng truyền thống Ngọc Trạo",
+        lazy: true,
         group: "bt-trung-tam",
         groupName: "Phòng truyền thống Ngọc Trạo",
         groupLabel: "Trung tâm",
@@ -529,6 +537,7 @@ const scenes = [
     {
         id: "bt-ben-phai",
         name: "Không gian bên phải - phòng truyền thống Ngọc Trạo",
+        lazy: true,
         group: "bt-trung-tam",
         groupName: "Phòng truyền thống Ngọc Trạo",
         groupLabel: "Bên phải",
@@ -544,6 +553,7 @@ const scenes = [
     {
         id: "bt-ngan-phai",
         name: "Không gian phòng ngăn bên phải - phòng truyền thống Ngọc Trạo",
+        lazy: true,
         group: "bt-trung-tam",
         groupName: "Phòng truyền thống Ngọc Trạo",
         groupLabel: "Ngăn bên phải",
@@ -558,6 +568,7 @@ const scenes = [
     {
         id: "bt-ngan-trai",
         name: "Không gian phòng ngăn bên trái - phòng truyền thống Ngọc Trạo",
+        lazy: true,
         group: "bt-trung-tam",
         groupName: "Phòng truyền thống Ngọc Trạo",
         groupLabel: "Ngăn bên trái",
@@ -572,6 +583,7 @@ const scenes = [
     {
         id: "sa-ban",
         name: "Sa bàn khu di tích",
+        lazy: true,
         shortName: "Sa bàn khu di tích", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/sa-ban.jpg", // mã ảnh: IMG_20261211_101719_00_253
         thumbnail: "assets/thumbnails/sa-ban.png",
@@ -609,6 +621,7 @@ const scenes = [
     {
         id: "duong-mon-ma-mau",
         name: "Đường mòn từ khu trung tâm lên đồi Ma Mầu",
+        lazy: true,
         shortName: "Đường mòn lên Ma Mầu", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/duong-mon-ma-mau.png", // mã ảnh: (chưa có mã)
         thumbnail: "assets/thumbnails/duong-mon-ma-mau.png",
@@ -627,6 +640,7 @@ const scenes = [
     {
         id: "doi-ma-mau",
         name: "Đồi Ma Mầu – toàn cảnh và khu vực đóng quân",
+        lazy: true,
         shortName: "Đồi Ma Mầu", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/toan-canh-chien-khu.JPG", // mã ảnh: DJI_20261211102628_0007_D
         thumbnail: "assets/thumbnails/doi-ma-mau.png",
@@ -652,6 +666,7 @@ const scenes = [
     {
         id: "gieng-trac-loai",
         name: "Giếng du kích – Giếng Trạc Loài",
+        lazy: true,
         shortName: "Giếng Trạc Loài", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/gieng-trac-loai.png", // mã ảnh: vlcsnap-2026-12-16-12h10m46s713-360 - GIENG TRAC LOAI
         thumbnail: "assets/thumbnails/gieng-trac-loai.png",
@@ -663,6 +678,7 @@ const scenes = [
     {
         id: "hang-treo",
         name: "Hang Treo – toàn cảnh cửa hang và cảnh quan",
+        lazy: true,
         shortName: "Hang Treo", // tên ngắn trên thanh thumbnail
         group: "hang-treo",
         groupName: "Hang Treo",
@@ -706,6 +722,7 @@ const scenes = [
     {
         id: "su-kien-thanh-lap-19-9-1941",
         name: "Diễn biến lịch sử – lễ thành lập đội du kích 19/9/1941",
+        lazy: true,
         shortName: "Lễ thành lập 19/9/1941", // tên ngắn trên thanh thumbnail
         // panorama: "assets/panoramas/su-kien-thanh-lap-19-9-1941.jpg", // mã ảnh: dùng chung ảnh nền của cảnh 27
         images: [
@@ -744,6 +761,7 @@ const scenes = [
     {
         id: "tong-ket",
         name: "Tổng kết – giá trị lịch sử và tuyến tham quan",
+        lazy: true,
         shortName: "Tổng kết", // tên ngắn trên thanh thumbnail
         panorama: "assets/panoramas/khu-trung-tam-toan-canh.JPG", // mã ảnh: DJI_20261210132535_0002_D
         thumbnail: "assets/thumbnails/tong-ket.png",

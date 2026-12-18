@@ -27,6 +27,7 @@
     onInfoClick: (spot) => openInfo(spot),
     onLoading: (on, data) => {
       if (firstLoad && Splash.active) { loadingEl.classList.add("is-hidden"); return; } // màn hình chào đang lo phần tải đầu tiên
+      sceneLoading = on;                         // tải nền nhường băng thông khi khách đang chờ cảnh
       if (!firstLoad) { transition(on, data); return; } // chuyển cảnh: dùng màn chắn có thumbnail + thanh tiến độ
       loadingEl.classList.toggle("is-hidden", !on);
       loadingEl.classList.remove("is-light");
@@ -676,7 +677,36 @@
   const startId = manager.get(readHash()) ? readHash()
     : manager.get(START_SCENE_ID) ? START_SCENE_ID : (manager.all[0] && manager.all[0].id);
   if (!startId) { showToast("Chưa có cảnh nào trong config.js.", { error: true }); loadingEl.classList.add("is-hidden"); return; }
+  /* ---------- Tải trước bản đồ + tải nền các cảnh lazy ---------- */
+  let sceneLoading = false;
+  // Bản đồ (ảnh sơ đồ) tải ngay từ đầu, chung với màn hình chào, để bấm "Bản đồ" là hiện luôn
+  const warmMap = () => (SITE.mapImage ? fetch(SITE.mapImage).then((r) => r.blob()).then(() => { const i = new Image(); i.src = SITE.mapImage; return i.decode && i.decode(); }).catch(() => {}) : Promise.resolve());
+  /** Sau khi vào tour: lần lượt tải nốt cảnh lazy theo thứ tự tham quan (từ cảnh đang xem), lúc rảnh. Dừng nếu mạng yếu/tiết kiệm dữ liệu. */
+  function startBackgroundLoad() {
+    if (typeof BACKGROUND_LOAD !== "undefined" && BACKGROUND_LOAD === false) return;
+    const conn = navigator.connection || {};
+    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
+    const all = manager.all, n = all.length, from = Math.max(0, manager.indexOf(manager.currentId)), list = [];
+    for (let k = 0; k < n; k++) {
+      const s = all[(from + k) % n];
+      if (!s.lazy) continue;
+      list.push(s.panorama, s.audio, ...(s.images || []).map((m) => m && m.src));
+      (s.infoSpots || []).forEach((i) => list.push(i.image, ...(i.images || []).map((m) => m && m.src)));
+    }
+    const urls = [...new Set(list.filter(Boolean))];
+    let i = 0;
+    const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 800));
+    const next = async () => {
+      if (i >= urls.length) return;
+      if (sceneLoading || document.hidden || !navigator.onLine) return setTimeout(next, 2000);   // nhường cho thao tác của khách
+      try { const r = await fetch(urls[i++], { priority: "low" }); if (r.ok) await r.blob(); } catch (e) { /* bỏ qua tệp lỗi */ }
+      idle(next);
+    };
+    idle(next);
+  }
+
   async function boot() {
+    const mapReady = warmMap();
     try {
       if (Splash.enabled) {
         // Tải thật ảnh cảnh mở đầu để thanh tiến trình phản ánh đúng; lần sau đã có trong cache nên gần như tức thì
@@ -691,6 +721,7 @@
       return;
     }
     Splash.busy("Đang dựng không gian 360°…"); // vòng quay nằm ngay trên nút Bắt đầu
+    await mapReady;                            // bản đồ phải sẵn sàng trước khi vào tour
     const ok = await goTo(startId);
     loadingEl.classList.add("is-hidden");
     if (!ok) {
@@ -699,6 +730,7 @@
       return;
     }
     Splash.ready(() => { if (SPLASH.autoPlayAudio && SPLASH.requireClick !== false) audio.play(); });
+    setTimeout(startBackgroundLoad, 3000);     // vào tour xong mới tải nền, tránh tranh băng thông với cảnh đầu
   }
   boot();
 
