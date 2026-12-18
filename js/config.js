@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "3";
+const ASSET_VERSION = "4";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -702,7 +702,7 @@ const scenes = [
     },
     {
         id: "hang-treo-trong",
-        name: "Hang Treo – không gian bên trong (nếu được phép)",
+        name: "Hang Treo – không gian bên trong",
         group: "hang-treo",
         groupLabel: "Trong hang",
         lazy: true,
