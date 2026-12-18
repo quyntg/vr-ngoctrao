@@ -170,11 +170,11 @@
                 </p>
                 <div class="bar">
                     <label
-                        >Địa chỉ website của tour (trang index.html)
+                        >Địa chỉ website của tour (có thể bỏ index.html)
                         <input
                             id="base"
                             type="url"
-                            placeholder="https://ten-mien-cua-ban.vn/index.html"
+                            placeholder="https://ten-mien-cua-ban.vn/"
                             autocomplete="off"
                         />
                     </label>
@@ -196,13 +196,15 @@
                 };
                 var base = $("base");
 
-                // Địa chỉ mặc định: chính trang index.html đang cùng thư mục với trang này
+                // Địa chỉ mặc định: thư mục chứa trang này (vd https://ngoctrao.avigo.vn/), không cần gõ index.html
                 var def =
                     location.origin + location.pathname.replace(/[^/]*$/, "");
                 var saved = "";
                 try {
                     saved = localStorage.getItem(KEY) || "";
                 } catch (e) {}
+                // Giá trị cũ có index.html đã được lưu từ phiên bản trước → bỏ đi, dùng địa chỉ mới
+                if (saved === def + "index.html") saved = "";
                 base.value = saved || def;
 
                 function cleanBase() {
