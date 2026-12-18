@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<rect width="1000" height="600" fill="#2a2018"/>
+<rect x="30" y="30" width="940" height="540" rx="14" fill="#3a2d21" stroke="#b08d57" stroke-width="3"/>
+<rect x="380" y="260" width="240" height="110" fill="#5a4330" stroke="#b08d57" stroke-width="2"/>
+<rect x="440" y="330" width="120" height="180" fill="#4a3727" stroke="#8a6d43" stroke-width="2"/>
+<rect x="620" y="60" width="300" height="110" rx="55" fill="#24506b" opacity=".75"/>
+<rect x="120" y="230" width="110" height="80" fill="#5a4330" stroke="#b08d57" stroke-width="2"/>
+<rect x="440" y="500" width="120" height="40" fill="#6a4f35" stroke="#b08d57" stroke-width="2"/>
+<text x="500" y="45" fill="#b08d57" font-size="22" text-anchor="middle" font-family="serif">SƠ ĐỒ MẶT BẰNG MẪU – thay bằng sơ đồ thật</text>
+</svg>

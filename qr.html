@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mã QR từng điểm tham quan</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <!--
+    Trang công cụ cho người quản lý nội dung: tạo và in mã QR dẫn thẳng tới từng cảnh (index.html#id-canh).
+    Dán QR lên bảng chỉ dẫn tại di tích: khách quét là mở đúng cảnh đó.
+  -->
+  <link rel="stylesheet" href="css/theme.css"> <!-- dùng chung bảng màu với website -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--charcoal); color: var(--ivory); font: 16px/1.5 "Segoe UI", "Noto Sans", system-ui, sans-serif; padding: 24px 16px 48px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    h1 { font-family: "Palatino Linotype", Palatino, Georgia, serif; color: var(--bronze-soft); margin: 0 0 6px; font-size: 1.6rem; }
+    p { color: var(--ivory-dim); margin: 0 0 14px; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 16px 0 8px; }
+    label { display: grid; gap: 4px; flex: 1; min-width: 260px; font-size: .85rem; color: var(--ivory-dim); }
+    input { padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--bronze) 40%, transparent); background: color-mix(in srgb, var(--charcoal) 70%, black); color: var(--ivory); font: inherit; }
+    button, .btn { padding: 10px 16px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--bronze) 50%, transparent); background: color-mix(in srgb, var(--wood-deep) 70%, var(--charcoal)); color: var(--ivory); font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+    button:hover, .btn:hover { background: var(--bronze); color: var(--charcoal); }
+    .warn { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--danger) 20%, transparent); border: 1px solid var(--danger); margin: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
+    .card { background: #fff; color: var(--charcoal); border-radius: 14px; padding: 16px; text-align: center; display: grid; gap: 6px; justify-items: center; break-inside: avoid; }
+    .card svg { width: 100%; max-width: 190px; height: auto; display: block; }
+    .card h2 { margin: 4px 0 0; font-size: 1.05rem; font-family: "Palatino Linotype", Palatino, Georgia, serif; }
+    .card small { color: #555; word-break: break-all; font-size: .68rem; }
+    .card .site { font-size: .72rem; color: var(--bronze-deep); letter-spacing: .08em; text-transform: uppercase; }
+    .card button { background: var(--ivory); color: var(--charcoal); border-color: var(--bronze); padding: 6px 12px; font-size: .8rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 10mm; }
+      .card { border: 1px solid #999; }
+      .card button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="no-print">
+      <h1>Mã QR từng điểm tham quan</h1>
+      <p>Mỗi mã QR mở thẳng tour ở đúng cảnh tương ứng. In ra dán tại điểm đó, khách quét bằng camera điện thoại.</p>
+      <div class="bar">
+        <label>Địa chỉ website của tour (trang index.html)
+          <input id="base" type="url" placeholder="https://ten-mien-cua-ban.vn/index.html" autocomplete="off">
+        </label>
+        <button id="print" type="button">In tất cả</button>
+        <a class="btn" href="index.html">← Về tour</a>
+      </div>
+      <div id="warn" class="warn" hidden></div>
+    </div>
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script>
+    (function () {
+      var KEY = "vr-tour-qr-base";
+      var $ = function (id) { return document.getElementById(id); };
+      var base = $("base");
+
+      // Địa chỉ mặc định: chính trang index.html đang cùng thư mục với trang này
+      var def = location.origin + location.pathname.replace(/[^/]*$/, "") + "index.html";
+      var saved = ""; try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
+      base.value = saved || def;
+
+      function cleanBase() { return base.value.trim().replace(/#.*$/, ""); }
+
+      function render() {
+        var b = cleanBase();
+        try { localStorage.setItem(KEY, base.value.trim()); } catch (e) {}
+        var warn = $("warn"), msgs = [];
+        if (/^https?:\/\/(localhost|127\.|0\.0\.0\.0|192\.168\.|10\.)/i.test(b) || location.protocol === "file:") msgs.push("Địa chỉ này chỉ truy cập được trong máy/mạng nội bộ. Điện thoại của khách sẽ không mở được. Hãy nhập địa chỉ công khai (https://…) sau khi đưa website lên mạng.");
+        if (b && !/^https:\/\//i.test(b) && !/^http:\/\/(localhost|127\.)/i.test(b)) msgs.push("Nên dùng https:// để chế độ offline và các tính năng trên điện thoại hoạt động.");
+        warn.hidden = !msgs.length; warn.textContent = msgs.join(" ");
+
+        var grid = $("grid"); grid.innerHTML = "";
+        scenes.forEach(function (s, i) {
+          var url = b + "#" + encodeURIComponent(s.id);
+          var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+          var card = document.createElement("div"); card.className = "card";
+          card.innerHTML = '<span class="site"></span><div class="qr"></div><h2></h2><small></small><button type="button">Tải PNG</button>';
+          card.querySelector(".site").textContent = SITE.name;
+          card.querySelector(".qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+          card.querySelector("h2").textContent = (i + 1) + ". " + s.name;
+          card.querySelector("small").textContent = url;
+          card.querySelector("button").addEventListener("click", function () { download(qr, s.id); });
+          grid.appendChild(card);
+        });
+      }
+
+      // Tải mã QR về dạng PNG (vẽ từ ảnh GIF của thư viện lên canvas)
+      function download(qr, id) {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement("canvas"); c.width = img.width * 2; c.height = img.height * 2;
+          var ctx = c.getContext("2d"); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (blob) {
+            var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "qr-" + id + ".png";
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          }, "image/png");
+        };
+        img.src = qr.createDataURL(8, 3);
+      }
+
+      base.addEventListener("input", render);
+      $("print").addEventListener("click", function () { window.print(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

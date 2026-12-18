@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <title>Chiến khu du kích Ngọc Trạo – Tham quan VR 360°</title>
+        <meta
+            name="description"
+            content="Trải nghiệm không gian di sản Việt Nam bằng công nghệ VR 360°"
+        />
+        <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml" />
+        <link rel="manifest" href="manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+        <meta name="theme-color" content="#14110e" />
+        <script>
+            try {
+                var t = new URLSearchParams(location.search).get("theme");
+                if (t && /^[a-z0-9-]+$/.test(t))
+                    document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        </script>
+        <!-- xem thử theme: ?theme=ten, chạy sớm để không nháy màu cũ -->
+        <link
+            rel="stylesheet"
+            href="assets/vendor/fontawesome/css/fontawesome.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="assets/vendor/fontawesome/css/solid.min.css"
+        />
+        <link rel="stylesheet" href="css/theme.css" />
+        <!-- toàn bộ màu sắc -->
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <!-- Khu vực panorama 360° (Marzipano gắn canvas vào đây) -->
+        <main id="pano" aria-label="Khung nhìn 360 độ"></main>
+
+        <!-- Tiến trình tải trước để dùng offline -->
+        <div id="dl-bar" class="dl-bar" hidden></div>
+        <div
+            id="dl-chip"
+            class="dl-chip"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+
+        <!-- Màn hình chào + tiến trình tải lần đầu -->
+        <div
+            id="splash"
+            class="splash"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="splash-name"
+        >
+            <img id="splash-logo" class="splash__logo" alt="" />
+            <h1 id="splash-name" class="splash__name"></h1>
+            <p id="splash-tagline" class="splash__tagline"></p>
+            <div
+                id="splash-bar"
+                class="splash__bar"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <i id="splash-fill"></i>
+            </div>
+            <p id="splash-status" class="splash__status" aria-live="polite">
+                Đang chuẩn bị…
+            </p>
+            <button
+                id="splash-start"
+                type="button"
+                class="splash__start"
+                hidden
+            ></button>
+            <p id="splash-offline" class="splash__offline" hidden></p>
+        </div>
+
+        <!-- Loading -->
+        <!-- Màn chắn khi chuyển cảnh -->
+        <div id="veil" class="veil is-hidden" role="status" aria-live="polite">
+            <div id="veil-bg" class="veil__bg"></div>
+            <div class="veil__card">
+                <span class="veil__eyebrow">Đang đến</span>
+                <strong id="veil-name" class="veil__name"></strong>
+                <div class="veil__track"><i id="veil-bar"></i></div>
+                <span id="veil-pct" class="veil__pct"></span>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" role="status" aria-live="polite">
+            <div class="loading__ring"></div>
+            <p id="loading-text">Đang tải không gian di sản…</p>
+        </div>
+
+        <!-- Thông báo lỗi / thông tin -->
+        <div id="toast" class="toast" role="alert" hidden>
+            <span id="toast-text"></span>
+            <button id="toast-retry" type="button" class="toast__btn" hidden>
+                Thử lại
+            </button>
+            <button
+                id="toast-close"
+                type="button"
+                class="toast__close"
+                aria-label="Đóng thông báo"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- A. Header -->
+        <header id="header" class="header">
+            <div class="header__brand">
+                <img
+                    id="site-logo"
+                    class="header__logo"
+                    src="assets/icons/logo.svg"
+                    alt=""
+                />
+                <div class="header__titles">
+                    <h1 id="site-name" class="header__name">Khu di tích</h1>
+                    <p id="site-tagline" class="header__tagline"></p>
+                </div>
+            </div>
+            <nav class="header__nav" aria-label="Điều hướng chính">
+                <button id="btn-home" type="button" class="pill">
+                    <i class="fa-solid fa-house"></i><span>Trang chủ</span>
+                </button>
+                <button id="btn-map" type="button" class="pill">
+                    <i class="fa-solid fa-map-location-dot"></i
+                    ><span>Bản đồ</span>
+                </button>
+                <button id="btn-fullscreen-top" type="button" class="pill">
+                    <i class="fa-solid fa-expand"></i><span>Toàn màn hình</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Tên cảnh hiện tại -->
+        <div
+            id="groupbar"
+            class="groupbar glass"
+            role="group"
+            aria-label="Các góc nhìn trong địa điểm này"
+            hidden
+        ></div>
+        <div class="scene-badge" aria-live="polite">
+            <span class="scene-badge__label">Đang tham quan</span>
+            <strong id="scene-badge-name"></strong>
+            <span
+                id="scene-badge-count"
+                class="scene-badge__count"
+                style="display: none"
+            ></span>
+        </div>
+
+        <!-- C. Panel thông tin & thuyết minh -->
+        <aside id="panel" class="panel" aria-label="Thông tin và thuyết minh">
+            <button
+                id="panel-toggle"
+                type="button"
+                class="panel__toggle"
+                aria-expanded="true"
+                aria-label="Thu gọn panel"
+            >
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="panel__body">
+                <img id="panel-thumb" class="panel__thumb" alt="" />
+                <h2 id="panel-title" class="panel__title"></h2>
+                <div class="panel__divider"></div>
+                <div id="panel-desc" class="panel__desc"></div>
+                <p id="panel-info" class="panel__info" hidden></p>
+            </div>
+
+            <!-- Trình phát ghim ở đáy panel, không cuộn theo nội dung -->
+            <div class="audio" aria-label="Trình phát thuyết minh">
+                <button id="btn-listen" type="button" class="audio__listen">
+                    <i class="fa-solid fa-headphones"></i> Nghe thuyết minh
+                </button>
+                <div class="audio__row">
+                    <button
+                        id="audio-play"
+                        type="button"
+                        class="audio__btn audio__btn--main"
+                        aria-label="Phát"
+                    >
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <div class="audio__track">
+                        <input
+                            id="audio-progress"
+                            class="audio__range"
+                            type="range"
+                            min="0"
+                            max="1000"
+                            value="0"
+                            step="1"
+                            aria-label="Tiến trình thuyết minh"
+                            disabled
+                        />
+                        <div class="audio__times">
+                            <span id="audio-current">0:00</span
+                            ><span id="audio-duration">--:--</span>
+                        </div>
+                    </div>
+                    <button
+                        id="audio-mute"
+                        type="button"
+                        class="audio__btn"
+                        aria-label="Tắt âm thanh"
+                    >
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+                <p
+                    id="audio-status"
+                    class="audio__status"
+                    aria-live="polite"
+                ></p>
+            </div>
+        </aside>
+
+        <!-- F. Điều khiển bên phải -->
+        <div class="controls" role="toolbar" aria-label="Điều khiển khung nhìn">
+            <button
+                id="btn-zoom-in"
+                type="button"
+                class="ctrl"
+                aria-label="Phóng to"
+                title="Phóng to"
+            >
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <button
+                id="btn-zoom-out"
+                type="button"
+                class="ctrl"
+                aria-label="Thu nhỏ"
+                title="Thu nhỏ"
+            >
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <button
+                id="btn-vr"
+                type="button"
+                class="ctrl"
+                aria-label="Chế độ VR"
+                title="Chế độ VR (cảm biến chuyển động)"
+            >
+                <i class="fa-solid fa-vr-cardboard"></i>
+            </button>
+            <button
+                id="btn-share"
+                type="button"
+                class="ctrl"
+                aria-label="Chia sẻ liên kết cảnh này"
+                title="Chia sẻ / copy liên kết cảnh này"
+            >
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+            <button
+                id="btn-hide-ui"
+                type="button"
+                class="ctrl"
+                aria-label="Ẩn giao diện"
+                title="Ẩn giao diện (H)"
+            >
+                <i class="fa-solid fa-eye-slash"></i>
+            </button>
+            <button
+                id="btn-fullscreen"
+                type="button"
+                class="ctrl"
+                aria-label="Toàn màn hình"
+                title="Toàn màn hình"
+            >
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+
+        <!-- Nút hiện lại giao diện (chỉ thấy khi đang ẩn thủ công) -->
+        <button
+            id="btn-show-ui"
+            type="button"
+            class="show-ui"
+            aria-label="Hiện giao diện"
+            title="Hiện giao diện (H)"
+            hidden
+        >
+            <i class="fa-solid fa-eye"></i>
+        </button>
+
+        <!-- Gợi ý + tự xoay -->
+        <div class="hint-bar">
+            <p id="hint" class="hint">
+                <i class="fa-solid fa-hand"></i>
+                <span id="hint-text">Kéo chuột để xoay 360°</span>
+            </p>
+            <button
+                id="btn-autorotate"
+                type="button"
+                class="pill pill--small"
+                aria-pressed="false"
+            >
+                <i class="fa-solid fa-rotate"></i><span>Tự động xoay</span>
+            </button>
+            <button
+                id="btn-autotour"
+                type="button"
+                class="pill pill--small"
+                aria-pressed="false"
+                title="Tự phát thuyết minh và chuyển sang cảnh kế tiếp"
+            >
+                <i class="fa-solid fa-forward"></i><span>Tự chuyển cảnh</span>
+            </button>
+        </div>
+
+        <!-- D. Thanh thumbnail -->
+        <nav id="scenebar" class="scenebar" aria-label="Danh sách địa điểm">
+            <button
+                id="bar-prev"
+                type="button"
+                class="scenebar__arrow"
+                aria-label="Cuộn sang trái"
+            >
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <ul id="scenebar-list" class="scenebar__list"></ul>
+            <button
+                id="bar-next"
+                type="button"
+                class="scenebar__arrow"
+                aria-label="Cuộn sang phải"
+            >
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </nav>
+
+        <!-- E. Modal bản đồ -->
+        <div id="map-modal" class="modal" hidden>
+            <div class="modal__backdrop" data-close-map></div>
+            <div
+                class="modal__dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="map-title"
+            >
+                <div class="modal__head">
+                    <h2 id="map-title">Bản đồ tham quan</h2>
+                    <button
+                        type="button"
+                        class="modal__close"
+                        data-close-map
+                        aria-label="Đóng bản đồ"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="map-stage" class="map">
+                    <div id="map-inner" class="map__inner">
+                        <img
+                            id="map-img"
+                            class="map__img"
+                            alt="Sơ đồ tuyến tham quan"
+                        />
+                        <svg
+                            id="map-lines"
+                            class="map__lines"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                        ></svg>
+                        <div id="map-points"></div>
+                    </div>
+                </div>
+                <div class="map__bar">
+                    <p class="map__legend">
+                        <span class="dot dot--here"></span> Vị trí hiện tại
+                        <span class="dot"></span> Điểm tham quan – bấm để di
+                        chuyển
+                    </p>
+                    <div
+                        class="map__zoom"
+                        role="group"
+                        aria-label="Phóng to thu nhỏ sơ đồ"
+                    >
+                        <button
+                            type="button"
+                            id="map-zin"
+                            aria-label="Phóng to"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button
+                            type="button"
+                            id="map-zout"
+                            aria-label="Thu nhỏ"
+                        >
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <button
+                            type="button"
+                            id="map-zreset"
+                            aria-label="Về khung nhìn ban đầu"
+                        >
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thẻ thông tin của điểm thông tin (chữ i) -->
+        <div id="info-modal" class="modal" hidden>
+            <div class="modal__backdrop" data-close-info></div>
+            <div
+                class="modal__dialog info"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="info-title"
+            >
+                <button
+                    type="button"
+                    class="modal__close info__close"
+                    data-close-info
+                    aria-label="Đóng"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <button
+                    type="button"
+                    id="info-imgbtn"
+                    class="info__imgbtn"
+                    aria-label="Phóng to ảnh"
+                >
+                    <img id="info-img" alt="" />
+                    <span class="info__zoom"
+                        ><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng
+                        to</span
+                    >
+                </button>
+                <div class="info__body">
+                    <h2 id="info-title"></h2>
+                    <div id="info-text" class="info__text"></div>
+                    <a
+                        id="info-link"
+                        class="info__link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                        ><i class="fa-solid fa-arrow-up-right-from-square"></i
+                        ><span></span
+                    ></a>
+                </div>
+            </div>
+        </div>
+        <div id="lightbox" class="lightbox" hidden>
+            <img id="lightbox-img" alt="" />
+            <button
+                type="button"
+                class="modal__close lightbox__close"
+                aria-label="Đóng ảnh"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Thứ tự nạp: thư viện → cấu hình → module → app -->
+        <script src="js/vendor/marzipano.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/content.js"></script>
+        <script src="js/splash.js"></script>
+        <script src="js/scene-manager.js"></script>
+        <script src="js/audio-player.js"></script>
+        <script src="js/gallery.js"></script>
+        <!-- trình xem ảnh phẳng: cảnh ảnh phẳng + bộ ảnh trong điểm thông tin -->
+        <script src="js/vr-tour.js"></script>
+        <script src="js/auto-tour.js"></script>
+        <script src="js/app.js"></script>
+        <script src="js/debug.js"></script>
+        <!-- chỉ hoạt động khi mở với ?debug=1 VÀ chạy ở máy nội bộ (xem DEBUG_MODE trong config.js) -->
+        <script src="js/perf.js"></script>
+        <!-- bảng đo hiệu năng, chỉ bật với ?perf=1 -->
+        <script src="js/offline.js"></script>
+        <!-- service worker: tải trước & chạy offline -->
+    </body>
+</html>

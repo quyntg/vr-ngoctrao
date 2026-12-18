@@ -1,0 +1,68 @@
+/* ==========================================================
+   theme.css – TOÀN BỘ MÀU SẮC của website nằm ở đây.
+   Muốn đổi theme: chỉ cần sửa 7 màu trong mục "BẢNG MÀU CHÍNH".
+   Mọi màu phụ (nền kính, viền, ánh sáng hotspot, màu hover…) tự suy ra từ 7 màu này.
+
+   Sau khi đổi:
+   1. (khuyến nghị) chạy `python3 tools/build-theme.py` để cập nhật logo, icon ứng dụng,
+      màu thanh trình duyệt trong manifest cho khớp (xem README, mục "Đổi theme màu").
+   2. Tăng ASSET_VERSION trong js/config.js để máy khách đã dùng offline tải bản mới.
+
+   Xem thử nhanh không cần sửa file: mở  index.html?theme=ngoc-bich  (hoặc son-son, xanh-ham).
+   ========================================================== */
+
+:root {
+  /* ---------- BẢNG MÀU CHÍNH (sửa các dòng này) ---------- */
+  --charcoal: #14110e;     /* nền tối chính: nền trang, nền kính, chữ trên nút nổi bật */
+  --wood: #5a4330;         /* màu gỗ: điểm trên bản đồ, nút phụ */
+  --wood-deep: #3a2b1f;    /* gỗ đậm: nền khung ảnh, chữ trên nền sáng */
+  --bronze: #c8963c;       /* màu nhấn chính: nút, viền đang chọn, hotspot */
+  --bronze-soft: #e0b768;  /* màu nhấn sáng: tiêu đề, icon, chữ nổi bật */
+  --ivory: #f3ead7;        /* chữ chính, nền thẻ sáng */
+  --ivory-dim: #cfc4ab;    /* chữ phụ, chú thích */
+
+  /* ---------- MÀU PHỤ (tự suy ra, thường không cần sửa) ---------- */
+  --bronze-light: color-mix(in srgb, var(--bronze) 62%, white);   /* điểm sáng của hotspot */
+  --bronze-mid: color-mix(in srgb, var(--bronze) 85%, black);     /* cuối dải màu nút */
+  --bronze-deep: color-mix(in srgb, var(--bronze) 70%, black);    /* bóng tối của hotspot, chữ nhấn trên nền sáng */
+  --ivory-light: color-mix(in srgb, var(--ivory) 55%, white);     /* điểm sáng của hotspot thông tin */
+  --ivory-deep: color-mix(in srgb, var(--ivory) 75%, black);      /* bóng tối của hotspot thông tin */
+  --scrim: color-mix(in srgb, var(--charcoal) 55%, black);        /* lớp phủ mờ phía sau cửa sổ */
+  --glass: color-mix(in srgb, var(--charcoal) 66%, transparent);         /* nền kính nhẹ */
+  --glass-strong: color-mix(in srgb, var(--charcoal) 86%, transparent);  /* nền kính đậm */
+  --line: color-mix(in srgb, var(--bronze) 28%, transparent);            /* viền mảnh */
+
+  /* ---------- TRẠNG THÁI ---------- */
+  --danger: #b4533a;       /* viền thông báo lỗi */
+  --danger-soft: #f0a890;  /* chữ báo lỗi */
+
+  /* ---------- CÔNG CỤ CHỈNH HOTSPOT (?debug=1) – khách không thấy ---------- */
+  --dbg: #5fb8c8;
+  --dbg-light: #7fd0de;
+  --dbg-dark: #2b7f8f;
+  --dbg-text: #bfe9f0;
+  --dbg-ink: #00222a;
+}
+
+/* ==========================================================
+   THEME MẪU để xem thử: mở  index.html?theme=<tên>
+   Muốn dùng lâu dài: chép 7 màu chính của theme đó lên khối :root ở trên.
+   ========================================================== */
+
+/* Ngọc bích: nền xanh rêu đậm, nhấn vàng ấm */
+:root[data-theme="ngoc-bich"] {
+  --charcoal: #0e1a16; --wood: #2f4d42; --wood-deep: #1e3830;
+  --bronze: #d1a84a; --bronze-soft: #e7cb81; --ivory: #f1ecd9; --ivory-dim: #c3cbb9;
+}
+
+/* Sơn son: nền đỏ nâu đậm (sơn mài), nhấn vàng thếp */
+:root[data-theme="son-son"] {
+  --charcoal: #1b0f0d; --wood: #5e2b25; --wood-deep: #3d1b17;
+  --bronze: #d6a24a; --bronze-soft: #ebc577; --ivory: #f6eddc; --ivory-dim: #d3c2a8;
+}
+
+/* Xanh hàm: nền xanh than đậm, nhấn bạc */
+:root[data-theme="xanh-ham"] {
+  --charcoal: #0d1219; --wood: #2d3b4f; --wood-deep: #1b2634;
+  --bronze: #aebbd0; --bronze-soft: #d6deea; --ivory: #eef2f7; --ivory-dim: #aab6c6;
+}
