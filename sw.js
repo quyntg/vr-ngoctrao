@@ -16,7 +16,7 @@ const abs = (p) => new URL(p, self.registration.scope).href;
 const CORE = [
   "./", "index.html", "css/theme.css", "css/style.css", "manifest.webmanifest",
   "js/vendor/marzipano.js", "js/config.js", "js/scene-manager.js", "js/audio-player.js",
-  "js/vr-tour.js", "js/auto-tour.js", "js/offline.js", "js/content.js", "js/splash.js", "js/perf.js", "js/app.js",
+  "js/vr-tour.js", "js/bgm.js", "js/auto-tour.js", "js/offline.js", "js/content.js", "js/splash.js", "js/perf.js", "js/app.js",
   "qr.html", "js/vendor/qrcode.js", "js/gallery.js",
   "assets/vendor/fontawesome/css/fontawesome.min.css", "assets/vendor/fontawesome/css/solid.min.css",
   "assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
@@ -26,6 +26,7 @@ const CORE = [
 /** Nội dung tham quan (ảnh, audio…): tải ở nền, lỗi một tệp không làm hỏng cả quá trình. */
 function mediaList() {
   const list = [SITE.mapImage, SITE.logo];
+  if (typeof BGM !== "undefined" && BGM.enabled !== false && BGM.src) list.push(BGM.src); // nhạc nền
   scenes.forEach((s) => {
     list.push(s.thumbnail, s.descriptionFile); // file chữ rất nhẹ: luôn tải trước, kể cả cảnh lazy
     (s.infoSpots || []).forEach((i) => i.textFile && list.push(i.textFile));

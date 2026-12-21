@@ -17,6 +17,8 @@
     onError: () => autoTour && autoTour.onAudioFail(),
   });
 
+  Bgm.attachNarration(audio.audio);   // nhạc nền tự nhỏ lại khi thuyết minh phát
+
   const loadingEl = $("loading");
   let firstLoad = true;
 
@@ -302,7 +304,7 @@
       b.type = "button";
       b.className = "map__pt";
       b.dataset.id = s.id;
-      if (!manager.isHead(s)) b.classList.add("map__pt--sub"); // góc nhìn phụ: chỉ hiện khi đang ở trong nhóm
+      if (pinIsSub(s)) b.classList.add("map__pt--sub"); // góc nhìn phụ dùng chung số với cảnh chính: chỉ hiện khi đang ở trong nhóm
       b.style.left = s.mapPosition.x + "%";
       b.style.top = s.mapPosition.y + "%";
       b.innerHTML = '<span class="map__pt-dot"></span><span class="map__pt-name"></span>';
@@ -388,6 +390,18 @@
   }
   function mapLoop() { updateViewCone(); mapRaf = mapModal.hidden ? 0 : requestAnimationFrame(mapLoop); }
 
+  /**
+   * Cảnh con của nhóm có "chấm phụ" (chỉ sáng khi đang ở trong nhóm) hay có vòng tròn riêng luôn hiện?
+   * Mặc định: có vòng riêng nếu mapPosition KHÁC vị trí của cảnh chính (vd phòng bảo tàng trái/phải nằm ở số 11, 12 riêng);
+   * trùng vị trí thì là chấm phụ. Ép bằng `mapAlways: true` (luôn hiện) hoặc `mapAlways: false` (luôn là chấm phụ).
+   */
+  function pinIsSub(s) {
+    if (!s || manager.isHead(s)) return false;
+    if (typeof s.mapAlways === "boolean") return !s.mapAlways;
+    const h = manager.head(s);
+    return !s.mapPosition || !h.mapPosition || (Math.abs(s.mapPosition.x - h.mapPosition.x) < 0.8 && Math.abs(s.mapPosition.y - h.mapPosition.y) < 0.8);
+  }
+
   function renderMapState() {
     const cur = manager.current, grp = cur && cur.group;
     const inGroup = (id) => { const s = manager.get(id); return !!(grp && s && s.group === grp); };
@@ -396,7 +410,7 @@
       p.classList.toggle("is-shown", inGroup(p.dataset.id)); // chấm phụ chỉ hiện trong nhóm đang xem
     });
     document.querySelectorAll("#map-lines line").forEach((ln) => {
-      const sub = (id) => !manager.isHead(manager.get(id));
+      const sub = (id) => pinIsSub(manager.get(id));
       ln.classList.toggle("is-hidden", (sub(ln.dataset.a) || sub(ln.dataset.b)) && !(inGroup(ln.dataset.a) && inGroup(ln.dataset.b)));
     });
   }
@@ -729,7 +743,7 @@
       if (Splash.enabled) Splash.fail("Không dựng được cảnh mở đầu. Hãy thử lại.", boot);
       return;
     }
-    Splash.ready(() => { if (SPLASH.autoPlayAudio && SPLASH.requireClick !== false) audio.play(); });
+    Splash.ready(() => { Bgm.start(); if (SPLASH.autoPlayAudio && SPLASH.requireClick !== false) audio.play(); });
     setTimeout(startBackgroundLoad, 3000);     // vào tour xong mới tải nền, tránh tranh băng thông với cảnh đầu
   }
   boot();

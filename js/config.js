@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "5";
+const ASSET_VERSION = "6";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -31,7 +31,7 @@ const SITE = {
     name: "Chiến khu du kích Ngọc Trạo",
     tagline: "Khu vực trung tâm chiến khu – Tuyến tham quan 360°",
     logo: "assets/icons/logo.svg",
-    mapImage: "assets/images/ROADMAP - v1.png",
+    mapImage: "assets/images/roadmap.png",
     mapPins: "ring", // "ring" = vòng tròn đặt đè lên số trong ảnh sơ đồ; "dot" = chấm + tên (cho sơ đồ không có số)
     mapLines: false, // true = vẽ đường nối giữa các cảnh có hotspot (tắt vì sơ đồ đã có sẵn đường đi)
 };
@@ -44,6 +44,13 @@ const SITE = {
  *  - autoPlayAudio: true = bấm Bắt đầu là tự phát thuyết minh cảnh đầu (chỉ khi requireClick = true)
  */
 const SPLASH = { enabled: true, requireClick: true, autoPlayAudio: false };
+const BGM = {
+    enabled: true,
+    src: "assets/audio/bgm.mp3",
+    volume: 0.18,
+    duckVolume: 0.05,
+    loop: true,
+};
 
 const VIEW = {
     defaultFov: 1.9,
@@ -74,7 +81,7 @@ const VIEW = {
  *   Chấm sơ đồ của góc phụ chỉ hiện khi đang ở trong nhóm. Bấm "Sửa vị trí điểm" ở ?debug=1 để đặt.
  *
  * 31 cảnh dưới đây theo "Kịch bản phân cảnh số hóa ảnh 360° – Chiến khu du kích Ngọc Trạo" (ADV TV). `mapPosition` đặt đúng số trên sơ đồ
- * tuyến tham quan (assets/images/ROADMAP - v1.png). Ảnh 360° đặt tên theo MÃ ẢNH trong kịch bản (xem docs/ma-anh-360.md). Ảnh đang là PLACEHOLDER:
+ * tuyến tham quan (assets/images/roadmap.png). Ảnh 360° đặt tên theo MÃ ẢNH trong kịch bản (xem docs/ma-anh-360.md). Ảnh đang là PLACEHOLDER:
  *   chạy `python3 tools/make-placeholders.py` để tạo file mẫu còn thiếu, rồi thay bằng ảnh/nội dung thật.
  * Nội dung chữ: viết trong file .txt riêng (ngắt đoạn bằng MỘT DÒNG TRỐNG):
  *   descriptionFile: "assets/content/<id-cảnh>.txt"          (mô tả cảnh, hiện ở panel trái)
@@ -260,26 +267,6 @@ const scenes = [
         ],
     },
     {
-        id: "khu-vuc-wc",
-        name: "Khu vực WC",
-        lazy: true,
-        shortName: "Khu vực WC", // tên ngắn trên thanh thumbnail
-        panorama: "assets/panoramas/khu-vuc-wc.jpg", // mã ảnh: IMG_20261210_110535_00_213
-        thumbnail: "assets/thumbnails/khu-vuc-wc.png",
-        // audio: "assets/audio/khu-vuc-wc.mp3", // bỏ // khi đã có file ghi âm
-        descriptionFile: "assets/content/khu-vuc-wc.txt",
-        initialView: { yaw: -0.5, pitch: 0, fov: 1.9 },
-        mapPosition: { x: 83.2, y: 46.0 }, // số 6 trên sơ đồ
-        hotspots: [
-            {
-                targetScene: "quang-truong",
-                label: "Quay lại: Quảng trường khu trung tâm chiến khu",
-                yaw: -2.899,
-                pitch: 0.089,
-            },
-        ],
-    },
-    {
         id: "noi-chem-linh-444",
         name: "Địa điểm nơi chém trọng thương tên lính 444",
         shortName: "Nơi chém lính 444", // tên ngắn trên thanh thumbnail
@@ -288,7 +275,7 @@ const scenes = [
         audio: "assets/audio/noi-chem-linh-444.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/noi-chem-linh-444.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.9 },
-        mapPosition: { x: 49.5, y: 51.3 }, // số 7 trên sơ đồ
+        mapPosition: { x: 49.5, y: 51.3 }, // số 6 trên sơ đồ
         hotspots: [],
     },
     {
@@ -341,7 +328,7 @@ const scenes = [
         audio: "assets/audio/den-tho-tong-duy-tan.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/den-tho-tong-duy-tan.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.9 },
-        mapPosition: { x: 50.1, y: 56.3 }, // số 8 trên sơ đồ
+        mapPosition: { x: 50.1, y: 56.3 }, // số 7 trên sơ đồ
         hotspots: [
             {
                 targetScene: "cong-chinh-dien",
@@ -463,7 +450,7 @@ const scenes = [
         audio: "assets/audio/nha-bao-tang.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/nha-bao-tang.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.9 },
-        mapPosition: { x: 76.4, y: 67.8 }, // số 9 trên sơ đồ
+        mapPosition: { x: 76.4, y: 67.8 }, // số 8 trên sơ đồ
         hotspots: [
             {
                 targetScene: "bt-trung-tam",
@@ -492,7 +479,7 @@ const scenes = [
         audio: "assets/audio/bt-trung-tam.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/bt-trung-tam.txt",
         initialView: { yaw: -3, pitch: 0.2, fov: 1.9 },
-        mapPosition: { x: 28.3, y: 87.2 }, // số 11 trên sơ đồ
+        mapPosition: { x: 28.3, y: 87.2 }, // số 10 trên sơ đồ
         hotspots: [
             {
                 targetScene: "nha-bao-tang",
@@ -526,7 +513,7 @@ const scenes = [
         audio: "assets/audio/bt-ben-trai.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/bt-ben-trai.txt",
         initialView: { yaw: 2.5, pitch: 0.2, fov: 1.9 },
-        mapPosition: { x: 17.3, y: 87.1 }, // số 12 trên sơ đồ
+        mapPosition: { x: 17.3, y: 87.1 }, // số 11 trên sơ đồ
         hotspots: [
             {
                 targetScene: "bt-trung-tam",
@@ -549,7 +536,7 @@ const scenes = [
         audio: "assets/audio/bt-ben-phai.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/bt-ben-phai.txt",
         initialView: { yaw: 2.5, pitch: 0.2, fov: 1.9 },
-        mapPosition: { x: 39.4, y: 87.2 }, // số 13 trên sơ đồ
+        mapPosition: { x: 39.4, y: 87.2 }, // số 12 trên sơ đồ
         hotspots: [],
     },
     {
@@ -592,7 +579,7 @@ const scenes = [
         audio: "assets/audio/sa-ban.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/sa-ban.txt",
         initialView: { yaw: -0.2, pitch: 1.5, fov: 1.9 },
-        mapPosition: { x: 82.8, y: 84.5 }, // số 10 trên sơ đồ
+        mapPosition: { x: 82.8, y: 84.5 }, // số 9 trên sơ đồ
         hotspots: [
             {
                 targetScene: "nha-bao-tang",
@@ -649,7 +636,7 @@ const scenes = [
         audio: "assets/audio/doi-ma-mau.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/doi-ma-mau.txt",
         initialView: { yaw: 0, pitch: 0.4, fov: 0.8 },
-        mapPosition: { x: 66.3, y: 15.7 }, // số 14 trên sơ đồ
+        mapPosition: { x: 66.3, y: 15.7 }, // số 13 trên sơ đồ
         hotspots: [
             {
                 targetScene: "khu-trung-tam-toan-canh",
@@ -690,7 +677,7 @@ const scenes = [
         audio: "assets/audio/hang-treo.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/hang-treo.txt",
         initialView: { yaw: 0, pitch: 0.8, fov: 1.9 },
-        mapPosition: { x: 92.9, y: 13.6 }, // số 15 trên sơ đồ
+        mapPosition: { x: 92.9, y: 13.6 }, // số 14 trên sơ đồ
         hotspots: [
             {
                 targetScene: "hang-treo-trong",
@@ -711,7 +698,7 @@ const scenes = [
         audio: "assets/audio/hang-treo-trong.mp3", // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/hang-treo-trong.txt",
         initialView: { yaw: -0.5, pitch: 0.3, fov: 1.9 },
-        mapPosition: { x: 92.9, y: 13.6 }, // số 15 trên sơ đồ
+        mapPosition: { x: 92.9, y: 13.6 }, // số 14 trên sơ đồ
         hotspots: [
             {
                 targetScene: "hang-treo",

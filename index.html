@@ -156,8 +156,8 @@
             <strong id="scene-badge-name"></strong>
             <span
                 id="scene-badge-count"
-                class="scene-badge__count"
                 style="display: none"
+                class="scene-badge__count"
             ></span>
         </div>
 
@@ -265,6 +265,17 @@
                 title="Chia sẻ / copy liên kết cảnh này"
             >
                 <i class="fa-solid fa-share-nodes"></i>
+            </button>
+            <button
+                id="btn-bgm"
+                type="button"
+                class="ctrl ctrl--bgm"
+                aria-label="Nhạc nền"
+                title="Bật/tắt nhạc nền"
+                aria-pressed="false"
+                hidden
+            >
+                <i class="fa-solid fa-music"></i>
             </button>
             <button
                 id="btn-hide-ui"
@@ -481,6 +492,8 @@
         <script src="js/splash.js"></script>
         <script src="js/scene-manager.js"></script>
         <script src="js/audio-player.js"></script>
+        <script src="js/bgm.js"></script>
+        <!-- nhạc nền -->
         <script src="js/gallery.js"></script>
         <!-- trình xem ảnh phẳng: cảnh ảnh phẳng + bộ ảnh trong điểm thông tin -->
         <script src="js/vr-tour.js"></script>
