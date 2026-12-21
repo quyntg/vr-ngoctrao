@@ -31,7 +31,7 @@ const SITE = {
     name: "Chiến khu du kích Ngọc Trạo",
     tagline: "Khu vực trung tâm chiến khu – Tuyến tham quan 360°",
     logo: "assets/icons/logo.svg",
-    mapImage: "assets/images/roadmap.png",
+    mapImage: "assets/images/roadmap - v2.png",
     mapPins: "ring", // "ring" = vòng tròn đặt đè lên số trong ảnh sơ đồ; "dot" = chấm + tên (cho sơ đồ không có số)
     mapLines: false, // true = vẽ đường nối giữa các cảnh có hotspot (tắt vì sơ đồ đã có sẵn đường đi)
 };
@@ -81,7 +81,7 @@ const VIEW = {
  *   Chấm sơ đồ của góc phụ chỉ hiện khi đang ở trong nhóm. Bấm "Sửa vị trí điểm" ở ?debug=1 để đặt.
  *
  * 31 cảnh dưới đây theo "Kịch bản phân cảnh số hóa ảnh 360° – Chiến khu du kích Ngọc Trạo" (ADV TV). `mapPosition` đặt đúng số trên sơ đồ
- * tuyến tham quan (assets/images/roadmap.png). Ảnh 360° đặt tên theo MÃ ẢNH trong kịch bản (xem docs/ma-anh-360.md). Ảnh đang là PLACEHOLDER:
+ * tuyến tham quan (assets/images/roadmap - v2.png). Ảnh 360° đặt tên theo MÃ ẢNH trong kịch bản (xem docs/ma-anh-360.md). Ảnh đang là PLACEHOLDER:
  *   chạy `python3 tools/make-placeholders.py` để tạo file mẫu còn thiếu, rồi thay bằng ảnh/nội dung thật.
  * Nội dung chữ: viết trong file .txt riêng (ngắt đoạn bằng MỘT DÒNG TRỐNG):
  *   descriptionFile: "assets/content/<id-cảnh>.txt"          (mô tả cảnh, hiện ở panel trái)
