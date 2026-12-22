@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "7";
+const ASSET_VERSION = "8";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -148,7 +148,7 @@ const scenes = [
         groupLabel: "Chính diện",
         panorama: "assets/panoramas/cong-chinh-dien.jpg", // mã ảnh: IMG_20261210_092749_00_125
         thumbnail: "assets/thumbnails/cong-chinh-dien.png",
-        // audio: "assets/audio/cong-chinh-dien.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/cong-chinh-dien.mp3",   // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/cong-chinh-dien.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.6 },
         mapPosition: { x: 66.4, y: 53.4 }, // số 1 trên sơ đồ
@@ -182,7 +182,7 @@ const scenes = [
         lazy: true,
         panorama: "assets/panoramas/cong-goc-phai.jpg", // mã ảnh: IMG_20261210_092916_00_127
         thumbnail: "assets/thumbnails/cong-goc-phai.png",
-        // audio: "assets/audio/cong-goc-phai.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/cong-goc-phai.mp3",   // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/cong-goc-phai.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.9 },
         mapPosition: { x: 66.4, y: 53.4 }, // số 1 trên sơ đồ
@@ -209,7 +209,7 @@ const scenes = [
         lazy: true,
         panorama: "assets/panoramas/cong-goc-trai.jpg", // mã ảnh: IMG_20261210_093015_00_128
         thumbnail: "assets/thumbnails/cong-goc-trai.png",
-        // audio: "assets/audio/cong-goc-trai.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/cong-goc-trai.mp3",   // bỏ // khi đã có file ghi âm
         descriptionFile: "assets/content/cong-goc-trai.txt",
         initialView: { yaw: 0, pitch: 0, fov: 1.6 },
         mapPosition: { x: 66.4, y: 53.4 }, // số 1 trên sơ đồ
@@ -375,7 +375,7 @@ const scenes = [
         lazy: true,
         panorama: "assets/panoramas/tuong-dai-chinh-dien.jpg", // mã ảnh: IMG_20261210_095927_00_145
         thumbnail: "assets/thumbnails/tuong-dai-chinh-dien.png",
-        // audio: "assets/audio/tuong-dai-chinh-dien.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/tuong-dai-chinh-dien.mp3",   // bỏ // khi đã có file ghi âm
         initialView: { yaw: 0, pitch: 0, fov: 1.9 },
         mapPosition: { x: 66.4, y: 31.6 }, // số 3 trên sơ đồ
         hotspots: [],
@@ -388,7 +388,7 @@ const scenes = [
         lazy: true,
         panorama: "assets/panoramas/tuong-dai-goc-phai.jpg", // mã ảnh: IMG_20261210_100354_00_149
         thumbnail: "assets/thumbnails/tuong-dai-goc-phai.png",
-        // audio: "assets/audio/tuong-dai-goc-phai.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/tuong-dai-goc-phai.mp3",   // bỏ // khi đã có file ghi âm
         initialView: { yaw: -1.7, pitch: 0, fov: 1.9 },
         mapPosition: { x: 66.4, y: 31.6 }, // số 3 trên sơ đồ
         hotspots: [],
@@ -401,7 +401,7 @@ const scenes = [
         lazy: true,
         panorama: "assets/panoramas/tuong-dai-goc-trai.jpg", // mã ảnh: IMG_20261210_100230_00_147
         thumbnail: "assets/thumbnails/tuong-dai-goc-trai.png",
-        // audio: "assets/audio/tuong-dai-goc-trai.mp3",   // bỏ // khi đã có file ghi âm
+        audio: "assets/audio/tuong-dai-goc-trai.mp3",   // bỏ // khi đã có file ghi âm
         initialView: { yaw: -1, pitch: 0, fov: 1.9 },
         mapPosition: { x: 66.4, y: 31.6 }, // số 3 trên sơ đồ
         hotspots: [],

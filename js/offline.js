@@ -16,7 +16,45 @@
   const bar = document.getElementById("dl-bar");
   const ui = () => window.__ui || { showToast() {} };
 
-  if (!("serviceWorker" in navigator)) return;
+ if ("serviceWorker" in navigator) {
+  let accepted = false;
+
+  const showUpdate = (reg) => {
+    if (document.getElementById("sw-update")) return;
+    const btn = document.createElement("button");
+    btn.id = "sw-update";
+    btn.textContent = "Có phiên bản mới – Bấm để cập nhật";
+    btn.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;padding:12px 18px;border:0;border-radius:8px;background:#222;color:#fff;cursor:pointer";
+    btn.onclick = () => {
+      accepted = true;
+      btn.disabled = true;
+      if (reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
+      else location.reload();
+    };
+    document.body.appendChild(btn);
+  };
+
+  const watch = (reg, worker) => {
+    if (!worker) return;
+    worker.addEventListener("statechange", () => {
+      // có controller = đây là bản cập nhật, không phải lần cài đầu
+      if (worker.state === "installed" && navigator.serviceWorker.controller) showUpdate(reg);
+    });
+  };
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (accepted) location.reload();
+  });
+
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg);
+    watch(reg, reg.installing);
+    reg.addEventListener("updatefound", () => watch(reg, reg.installing));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") reg.update().catch(() => {});
+    });
+  });
+}
   if (!window.isSecureContext) {
     console.info("[offline] Cần https hoặc localhost để dùng chế độ offline (không chạy được với file://).");
     return;

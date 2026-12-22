@@ -78,7 +78,7 @@ async function precache() {
 
 self.addEventListener("install", (e) => {
   e.waitUntil(precache());
-  self.skipWaiting();
+  //self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
@@ -90,6 +90,7 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("message", async (e) => {
+  if (e.data === "SKIP_WAITING") { self.skipWaiting(); return; }
   if (!e.data || e.data.type !== "status") return;
   const cache = await caches.open(CACHE);
   const r = await cache.match(READY_KEY);
