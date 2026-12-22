@@ -11,7 +11,7 @@
  * Phiên bản tài nguyên cho chế độ offline. TĂNG SỐ NÀY mỗi khi bạn thay ảnh/audio/nội dung
  * (đặc biệt khi giữ nguyên tên file) để máy khách tải lại bản mới.
  */
-const ASSET_VERSION = "6";
+const ASSET_VERSION = "7";
 
 /**
  * Công cụ chỉnh sửa (?debug=1: đặt hotspot, đặt điểm trên sơ đồ…).
@@ -251,12 +251,6 @@ const scenes = [
                 label: "Đi đến: Tượng đài các chiến sĩ du kích Ngọc Trạo",
                 yaw: 0,
                 pitch: 0.093,
-            },
-            {
-                targetScene: "khu-vuc-wc",
-                label: "Đi đến: Trụ sở Ban chỉ huy",
-                yaw: 0.668,
-                pitch: 0.087,
             },
             {
                 targetScene: "cong-chinh-dien",
